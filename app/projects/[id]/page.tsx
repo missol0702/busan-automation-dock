@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { workspaceRequest } from "@/lib/workspaces";
 import { AgentBoard } from "@/components/agent-board";
+export const metadata = {title:"프로젝트 협업 보드 | Agent Dock"};
 
 export default async function ProjectPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
