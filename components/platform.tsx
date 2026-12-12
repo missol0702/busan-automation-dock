@@ -98,6 +98,7 @@ export function Platform() {
           <span>BUSAN<br /><strong>AUTOMATION DOCK</strong></span>
         </a>
         <nav aria-label="주요 메뉴">
+          <Link href="/projects">프로젝트 공간</Link>
           <a href="#projects">자동화 둘러보기</a>
           <a href="#guide">녹화 가이드</a>
           <button className="button coral small" onClick={() => setModalOpen(true)}>프로그램 등록</button>
@@ -111,6 +112,7 @@ export function Platform() {
           <h1>당신의 자동화를<br /><em>부산에서 출항</em>시키세요.</h1>
           <p className="hero-description">수강생이 직접 만든 자동화 프로그램을 기록하고, 시연하고, 다음 사람의 아이디어가 되도록 공유하는 열린 도크입니다.</p>
           <div className="hero-actions">
+            <Link className="button coral" href="/projects">프로젝트 만들기 ↗</Link>
             <a className="button coral" href="#projects">자동화 둘러보기 <span>↘</span></a>
             <button className="button ghost" onClick={() => setModalOpen(true)}>내 프로그램 등록하기</button>
           </div>

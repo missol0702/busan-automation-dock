@@ -18,6 +18,8 @@ This repository is a public, no-login gallery for student-built automation progr
 
 ## Data
 
+Collaboration spaces use public.collaboration_projects, /api/workspaces and /projects/{id}. They contain only publicly consented name and description, no private contact fields. New automation submissions still require pending review. Future collaboration features are separate from the automation gallery.
+
 The app reads and writes `public.automation_submissions` through Supabase REST. SQL and RLS policies live in `supabase/schema.sql`.
 
 <!-- BEGIN:nextjs-agent-rules -->

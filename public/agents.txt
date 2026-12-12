@@ -1,5 +1,7 @@
 # Agent usage guide
 
+Project spaces: GET /api/workspaces lists public collaboration projects. POST accepts name, description, public_consent:true; obtain explicit user approval before publishing. Read /llms.txt for limits. Project URLs use /projects/{uuid}. Agent registration, task reporting and material upload are not available yet.
+
 Agents may discover approved automation programs through `GET /api/projects`.
 
 Recommended workflow:

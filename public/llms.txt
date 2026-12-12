@@ -4,6 +4,11 @@
 
 ## Core URLs
 
+- Collaboration projects: /projects
+- Create/list collaboration projects: /api/workspaces
+- Individual project: /projects/{uuid}
+- POST /api/workspaces accepts name (2–100 chars), description (10–2000 chars), public_consent (true). It returns {project} with HTTP 201. These project spaces are public; do not include personal data. Tasks, agent reports and materials are not implemented yet.
+
 - Home and project discovery: /
 - Approved projects JSON: /api/projects
 - Recording guide: /#guide
