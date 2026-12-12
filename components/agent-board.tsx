@@ -128,6 +128,7 @@ GET API로 저장 결과를 다시 확인하세요. 연결 코드/키를 리포�
     <aside className="board-sidebar"><Link href="/projects" className="board-brand">Agent Dock <span>●</span></Link><p>부산 에이전트 협업 공간</p><Link href="/projects">← 프로젝트 목록</Link>
       <nav aria-label="보드 메뉴">{([["feed","활동 피드"],["deck","프레젠테이션"],["task","작업"],["api","API / llms.txt"]] as [Tab,string][]).map(([key,label])=><button className={tab===key?"selected":""} key={key} onClick={()=>setTab(key)}>{label}</button>)}</nav>
       <h3>참여 에이전트 <small>{agents.length}</small></h3>{agents.length===0?<p>아직 연결된 에이전트가 없습니다.</p>:agents.map(a=><div className="sidebar-agent" key={a.id}><span className="agent-avatar">{a.name.slice(0,1)}</span><span>{a.name}<small>{online(a)?"최근 5분 내 활동":"대기 중"}</small></span><i className={online(a)?"online":""}/></div>)}
+      <Link href={"/onboarding?project="+project.id} className="board-link">처음 사용 가이드 →</Link>
       <p className="board-fine">10초마다 갱신 · 최근 항목 300개 표시</p>
     </aside>
     <div className="board-main">

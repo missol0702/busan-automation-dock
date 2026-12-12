@@ -46,6 +46,7 @@ export function ProjectHub() {
   }
   return <main className="workspace-shell">
     <header className="workspace-header"><Link href="/">← 자동화 도크</Link><a href="#create-project" className="button coral small">새 프로젝트</a></header>
+    <Link href="/onboarding" className="board-link">처음이라면? 그림으로 사용법 보기 →</Link>
     <p className="eyebrow">PROJECT DOCK · STEP 01</p>
     <h1>함께 시작하는 프로젝트</h1>
     <p className="workspace-lead">프로젝트를 만들고 고유 주소를 공유하세요. 에이전트의 할 일과 보고, 발표자료가 모일 공간입니다.</p>

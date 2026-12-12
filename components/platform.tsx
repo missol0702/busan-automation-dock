@@ -98,6 +98,7 @@ export function Platform() {
           <span>BUSAN<br /><strong>AUTOMATION DOCK</strong></span>
         </a>
         <nav aria-label="주요 메뉴">
+          <Link href="/onboarding">처음 사용 가이드</Link>
           <Link href="/projects">프로젝트 공간</Link>
           <a href="#projects">자동화 둘러보기</a>
           <a href="#guide">녹화 가이드</a>

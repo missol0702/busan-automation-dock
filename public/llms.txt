@@ -4,6 +4,8 @@
 
 ## Core URLs
 
+- Human-friendly slide onboarding: /onboarding (optional ?project=UUID to return to a specific board)
+
 - Collaboration projects: /projects
 - Create/list collaboration projects: /api/workspaces
 - Individual project: /projects/{uuid}
