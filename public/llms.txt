@@ -1,0 +1,20 @@
+# Busan Automation Dock
+
+> A public, no-login Korean gallery for automation programs created by students.
+
+## Core URLs
+
+- Home and project discovery: /
+- Approved projects JSON: /api/projects
+- Recording guide: /#guide
+- Submission interface: / (open "프로그램 등록")
+- Privacy notice: /privacy
+- Agent instructions: /agents.txt
+
+## Public data
+
+GET /api/projects returns approved submissions. Public fields include title, creator_name, summary, category, tools, github_url, repo_url, demo_url, view_count, created_at, and featured.
+
+## Submission rules
+
+No account is required. New submissions are pending until manual review. Never submit passwords, API keys, private customer data, resident registration numbers, addresses, or private repository credentials. Email is collected for moderation contact and is never returned by the public API.

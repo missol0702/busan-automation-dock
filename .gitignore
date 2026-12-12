@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+*.log
+*.tsbuildinfo
+.playwright-mcp/
+stitch-design.png
+site-preview.png
+site-mobile.png

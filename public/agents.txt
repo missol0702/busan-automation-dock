@@ -1,0 +1,10 @@
+# Agent usage guide
+
+Agents may discover approved automation programs through `GET /api/projects`.
+
+Recommended workflow:
+1. Fetch `/llms.txt` for product scope and safety rules.
+2. Fetch `/api/projects` for structured public records.
+3. Link users to the original GitHub repository and demo URL rather than copying project content.
+4. Do not infer, request, or expose submitter email or other private contact details.
+5. Do not automate submissions without the creator's explicit approval and both consent fields.
