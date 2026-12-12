@@ -18,6 +18,8 @@ This repository is a public, no-login gallery for student-built automation progr
 
 ## Data
 
+Agent Board uses board_agents / board_entries for public reads and scoped RPCs for writes. board_project_secrets / board_agent_secrets must never be readable by anonymous roles. Keys are stored hashed. Keep public docs aligned with register, heartbeat, report, task, task_status, deck and revoke actions. Slides are structured text, not binary attachments.
+
 Collaboration spaces use public.collaboration_projects, /api/workspaces and /projects/{id}. They contain only publicly consented name and description, no private contact fields. New automation submissions still require pending review. Future collaboration features are separate from the automation gallery.
 
 The app reads and writes `public.automation_submissions` through Supabase REST. SQL and RLS policies live in `supabase/schema.sql`.

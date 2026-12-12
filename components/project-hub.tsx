@@ -37,6 +37,7 @@ export function ProjectHub() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
+      sessionStorage.setItem("dock-join-" + data.project.id, data.join_token);
       router.push("/projects/" + data.project.id);
     } catch (err) {
       setFormError(err instanceof Error ? err.message : "저장 중 문제가 발생했습니다.");

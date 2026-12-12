@@ -1,4 +1,5 @@
 import { workspaceRequest } from "@/lib/workspaces";
+import { boardDB, boardFailure } from "@/lib/board";
 
 export async function GET() {
   try {
@@ -23,11 +24,9 @@ export async function POST(request: Request) {
     return Response.json({ error: "이름 2~100자, 설명 10~2,000자와 공개 동의를 확인해 주세요." }, { status: 400 });
   }
   try {
-    const [project] = await workspaceRequest("select=id,name,description,created_at", {
-      method: "POST", body: JSON.stringify({ name, description, public_consent: true }),
-    });
-    return Response.json({ project }, { status: 201 });
-  } catch {
-    return Response.json({ error: "저장하지 못했습니다. 입력 내용은 유지됩니다. 다시 시도해 주세요." }, { status: 503 });
+    const result = await boardDB("rpc/board_create_project", {p_name:name,p_description:description,p_consent:true});
+    return Response.json(result, { status: 201, headers: {"Cache-Control":"no-store"} });
+  } catch (error) {
+    return boardFailure(error);
   }
 }

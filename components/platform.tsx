@@ -149,7 +149,7 @@ export function Platform() {
               <div className="tools">{project.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
               <div className="card-bottom">
                 <div><small>MADE BY</small><strong>{project.creator_name}</strong></div>
-                <div className="card-links"><a href={project.repo_url} target="_blank" rel="noreferrer" aria-label="GitHub 저장소">GH</a><a href={project.demo_url} target="_blank" rel="noreferrer" aria-label="시연 영상">▶</a></div>
+                {!isDemo && <div className="card-links"><a href={project.repo_url} target="_blank" rel="noreferrer" aria-label="GitHub 저장소">GH</a><a href={project.demo_url} target="_blank" rel="noreferrer" aria-label="시연 영상">▶</a></div>}
               </div>
             </article>
           ))}
@@ -169,6 +169,15 @@ export function Platform() {
           <li><span>03</span><div><strong>결과를 눈에 보이게</strong><p>전과 후, 줄어든 시간, 만들어진 결과물을 보여주세요.</p></div></li>
           <li><span>04</span><div><strong>영상 링크로 공유</strong><p>YouTube 일부 공개 또는 Drive 공개 링크를 등록하세요.</p></div></li>
         </ol>
+      </section>
+
+      <section className="section" id="reference-videos">
+        <p className="eyebrow">LEARNING REFERENCES</p><h2>학습용 참고 영상</h2>
+        <p>수강생 제출 영상과 구분되는 외부 제작자의 안내 영상입니다. 제목·설명과 공식 채널 정보를 기준으로 선정했습니다. 영어 영상이며 자막 설정을 활용해 주세요.</p>
+        <div className="video-resources">
+          <a href="https://www.youtube.com/watch?v=0BzaIm7Fwyo" target="_blank" rel="noreferrer"><strong>자동화 실행과 결과를 어떻게 보여줄까요?</strong>n8n 공식 · Build your first workflow<small>워크플로 생성 → 테스트 → 결과 저장을 참고하세요. 실제 제출물은 1~3분으로 간추립니다. ↗</small></a>
+          <a href="https://www.youtube.com/watch?v=tlu5e0TxSzo" target="_blank" rel="noreferrer"><strong>만든 프로그램을 GitHub에 올리는 방법</strong>GitHub 공식 · How to upload files and folders to GitHub<small>00:19 웹 화면 업로드 · 01:17 터미널로 프로젝트 올리기 ↗</small></a>
+        </div>
       </section>
 
       <section className="submit-cta section">
