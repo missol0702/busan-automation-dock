@@ -36,6 +36,7 @@ const initialForm: FormState = {
 
 export function Platform() {
   const [projects, setProjects] = useState<Project[]>(demoProjects);
+  const [isDemo, setIsDemo] = useState(true);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("전체");
   const [sort, setSort] = useState("recent");
@@ -47,7 +48,12 @@ export function Platform() {
   useEffect(() => {
     fetch("/api/projects")
       .then((response) => (response.ok ? response.json() : Promise.reject()))
-      .then((data) => data.projects?.length && setProjects(data.projects))
+      .then((data) => {
+        if (data.projects?.length) {
+          setProjects(data.projects);
+          setIsDemo(false);
+        }
+      })
       .catch(() => undefined);
   }, []);
 
@@ -132,6 +138,7 @@ export function Platform() {
         </div>
 
         <div className="project-grid">
+          {isDemo && <p className="demo-note"><strong>예시 항로</strong> 아직 승인된 제출물이 없어 샘플 자동화를 보여드리고 있습니다. 첫 프로그램이 승인되면 실제 목록으로 교체됩니다.</p>}
           {filtered.map((project, index) => (
             <article className={`project-card ${project.featured ? "featured" : ""}`} key={project.id}>
               <div className="card-top"><span className="index">{String(index + 1).padStart(2, "0")}</span><span className="category">{project.category}</span>{project.featured && <span className="signal">추천 항로</span>}</div>
