@@ -207,8 +207,8 @@ export function Platform() {
                 <label>연락용 이메일*<input required type="email" value={form.email} onChange={(e) => update("email", e.target.value)} /><small>공개되지 않습니다.</small></label>
                 <label>GitHub 프로필 주소*<input required type="url" placeholder="https://github.com/..." value={form.github_url} onChange={(e) => update("github_url", e.target.value)} /></label>
                 <label>카테고리*<select value={form.category} onChange={(e) => update("category", e.target.value)}>{categories.slice(1).map((item) => <option key={item}>{item}</option>)}</select></label>
-                <label className="wide">프로그램 제목*<input required value={form.title} onChange={(e) => update("title", e.target.value)} /></label>
-                <label className="wide">한 줄 설명*<textarea required maxLength={300} value={form.summary} onChange={(e) => update("summary", e.target.value)} /></label>
+                <label className="wide">프로그램 제목*<input required minLength={2} maxLength={120} value={form.title} onChange={(e) => update("title", e.target.value)} /></label>
+                <label className="wide">한 줄 설명*<textarea required minLength={10} maxLength={300} value={form.summary} onChange={(e) => update("summary", e.target.value)} /></label>
                 <label className="wide">사용 도구*<input required placeholder="n8n, Notion, OpenAI (쉼표로 구분)" value={form.tools} onChange={(e) => update("tools", e.target.value)} /></label>
                 <label>GitHub 저장소 주소*<input required type="url" value={form.repo_url} onChange={(e) => update("repo_url", e.target.value)} /></label>
                 <label>시연 영상 주소*<input required type="url" value={form.demo_url} onChange={(e) => update("demo_url", e.target.value)} /></label>

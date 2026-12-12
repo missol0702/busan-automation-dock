@@ -14,5 +14,7 @@ Recommended workflow:
 1. Fetch `/llms.txt` for product scope and safety rules.
 2. Fetch `/api/projects` for structured public records.
 3. Link users to the original GitHub repository and demo URL rather than copying project content.
-4. Do not infer, request, or expose submitter email or other private contact details.
+4. Never infer or publicly expose contact details. For creator-authorized automation submission, ask for the creator's contact email and submit it privately, with explicit consent.
 5. Do not automate submissions without the creator's explicit approval and both consent fields.
+
+When a user asks to upload an automation, use the intake checklist in /llms.txt. Ask for missing information first. Never silently invent name, email, video or consent. Board reporting and student program submission are different workflows.

@@ -24,13 +24,32 @@ export async function GET() {
 
 export async function POST(request: Request) {
   if (!url || !key) return NextResponse.json({ error: "데이터베이스 연결을 준비 중입니다." }, { status: 503 });
-  const body = await request.json();
+  let body;
+  try {
+    const raw=await request.text();
+    if(new TextEncoder().encode(raw).length>16000) return NextResponse.json({error:"입력 내용이 너무 큽니다."},{status:413});
+    body=JSON.parse(raw);
+  } catch {return NextResponse.json({error:"올바른 JSON 내용을 보내주세요."},{status:400});}
+  if(!body||typeof body!=="object")return NextResponse.json({error:"입력 내용을 확인해 주세요."},{status:400});
   const required = ["creator_name", "email", "github_url", "title", "summary", "category", "repo_url", "demo_url"];
-  if (required.some((field) => !String(body[field] || "").trim()) || !body.privacy_consent || !body.public_consent) {
-    return NextResponse.json({ error: "필수 항목과 동의 내용을 확인해 주세요." }, { status: 400 });
+  const missing=required.filter(field=>typeof body[field]!=="string"||!body[field].trim());
+  if(!Array.isArray(body.tools)||body.tools.length===0)missing.push("tools");
+  if(body.privacy_consent!==true)missing.push("privacy_consent");
+  if(body.public_consent!==true)missing.push("public_consent");
+  if (missing.length) {
+    return NextResponse.json({ error: "필수 항목과 동의 내용을 확인해 주세요.", missing_fields:missing }, { status: 400 });
   }
+  const invalid=Object.entries({creator_name:[1,80],email:[3,180],title:[2,120],summary:[10,300]}).filter(([field,range])=>body[field].trim().length<range[0]||body[field].trim().length>range[1]).map(([field])=>field);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim()))invalid.push("email");
+  if(!["업무 자동화","고객 관리","교육","콘텐츠","데이터","기타"].includes(body.category))invalid.push("category");
+  if(body.tools.length>12||body.tools.some((t:unknown)=>typeof t!=="string"||!t.trim()||t.length>50))invalid.push("tools");
+  if(invalid.length)return NextResponse.json({error:"입력 형식과 길이를 확인해 주세요.",invalid_fields:Array.from(new Set(invalid))},{status:400});
   for (const field of ["github_url", "repo_url", "demo_url"]) {
-    try { new URL(body[field]); } catch { return NextResponse.json({ error: "링크 주소 형식을 확인해 주세요." }, { status: 400 }); }
+    try {
+      const link=new URL(body[field]);
+      if(link.protocol!=="https:"||link.username||link.password||body[field].length>500)throw new Error();
+      if(field!=="demo_url"&&link.hostname!=="github.com")throw new Error();
+    } catch { return NextResponse.json({ error: "HTTPS 링크를 입력해 주세요. GitHub 주소는 github.com이어야 합니다.",invalid_fields:[field] }, { status: 400 }); }
   }
   const payload = {
     creator_name: String(body.creator_name).slice(0, 80),
